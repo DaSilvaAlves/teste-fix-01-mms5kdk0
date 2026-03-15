@@ -1,0 +1,181 @@
+```html
+<!DOCTYPE>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Tarefas</title>
+  <style>
+    /* Define CSS custom properties for palette, spacing, and typography scale */
+    :root {
+      --background: #0a0a0a;
+      --foreground: #ffffff;
+      --accent: #EEFF00;
+      --secondary-accent: #C6F4D6; /* Derived from accent color */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg 24px;
+      --space-xl: 32px;
+      --space-2xl: 40px;
+      --font-size-sm: 14px;
+      --font-size-md: 16px;
+      --font-size-lg: 18px;
+      --font-size-xl: 20px;
+    }
+
+    /* Global styles */
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+ margin: 0;
+      padding: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    /* Buttons */
+    .button {
+      background-color: var(--accent      border: none;
+      border-radius: 8px;
+      color: var(--foreground);
+      cursor: pointer;
+      padding: var(--space-sm) var(--space-md);
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .button:hover {
+      opacity: 0.7;
+    }
+
+    /* Inputs */
+    input {
+      border: 1px solid rgba(var(--foreground), 0.1);
+      border-radius: 8px;
+      padding: var(--space-sm) varspace-md);
+    }
+
+    /* Icons */
+    .icon {
+     -size: 16px;
+    }
+
+    /* Badge */
+    .badge {
+      background-color: var(--secondary-accent);
+      border-radius: 8px;
+      color: var(--foreground);
+      padding: var(--space-xs) var(--space-sm);
+ }
+
+    /* Empty states */
+    .empty-state {
+      color: var(--foreground);
+      font-size: var(--font-size-md);
+      padding: var(--space-lg) var(--space-2xl);
+      text-align: center;
+    }
+
+    /* Scroll */
+    ::-webkit-scrollbar {
+      width: 2px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background-color: rgba(var(--foreground), 0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>Gestor de Tarefas</h1>
+  <form id="task-form">
+    <label>
+     ítulo:
+      <input type="text" id="title" />
+    </label>
+    <label>
+      Descrição:
+      <textarea id="description"></textarea>
+    </label>
+    <label>
+      Prioridade:
+      <select id="priority">
+        <option value="baixa">Baixa</option>
+        <option value="média">Média</option>
+        <option value="altaAlta</option>
+      </select>
+    </label>
+    <button class="button" id="save-task">Guardar</button>
+  </form>
+  <ul id="task-list"></ul>
+
+  <script>
+    // Get the task form and task list elements
+    const taskForm = document.getElementById('task-form');
+    const taskList = document.getElementById('task-list');
+
+    // Define the task list data
+    let tasks = [];
+
+    // Load the task list from local storage
+    if (localStorage.getItem('taskList')) {
+      tasks = JSON.parse(localStorage.getItem('taskList'));
+    }
+
+    // Render task list
+    function renderTaskList() {
+      taskList.innerHTML = '';
+      tasks.forEach((task) => {
+ const taskElement = document.createElement('li');
+        taskElement.innerHTML = `
+          <span>${task.title}</span>
+          <button class="button" onclick="editTask(${task.id})">Editar</button>
+          <button class="button" onclick="deleteTask(${task.id})">Excluir</button>
+        `;
+        taskList.appendChild(taskElement);
+      });
+    }
+
+    // Handle the save task button click
+    taskForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const title = document.getElementById('title').value;
+      const description = document.getElementById('description').value;
+      const priority = document.getElementById('priority').value      const newTask = {
+        id: Date.now(),
+        title,
+        description,
+        priority,
+        completed: false,
+      };
+     .push(newTask);
+      localStorage.setItem('task', JSON.stringify(tasks));
+      renderTaskList    });
+
+    // Handle the edit task button click
+    function editTask(taskId) {
+      const task = tasks.find((task) => task.id === taskId);
+      if (task) {
+        document.getElementById('title').value = task.title;
+        document.getElementById('description').value = task.description;
+        document.getElementById('').value = task.priority;
+      }
+    }
+
+    // Handle the delete task button click
+    function deleteTask(taskId) {
+      tasks = tasks.filter((task) => task.id !== taskId);
+      localStorage.setItem('taskList', JSON.stringify(tasks));
+      renderTaskList();
+    }
+
+    // Render the task list initially
+    renderTaskList();
+  </script>
+</body>
+</html>
